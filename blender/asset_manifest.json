@@ -1,0 +1,657 @@
+{
+  "project": "Utsav",
+  "schema_version": 1,
+  "generated_utc": "2026-12-17T20:36:43.424674+00:00",
+  "blender_version": "5.3.1",
+  "units": "meters",
+  "scale": 1.0,
+  "origin": "ground level (z=0), centred on design origin",
+  "front_axis_blender": "-Y",
+  "fbx_export": {
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "apply_scale_options": "FBX_SCALE_ALL",
+    "bake_space_transform": true
+  },
+  "blend_file": "UTSAV_Assets.blend",
+  "failed": [],
+  "assets": [
+    {
+      "name": "FoodStall",
+      "category": "common",
+      "file": "fbx/common/FoodStall.fbx",
+      "blender_object": "UTSAV_common_FoodStall",
+      "size_blender_m": {
+        "x": 3.6,
+        "y": 2.8,
+        "z": 2.5
+      },
+      "size_unity_m": {
+        "x": 3.6,
+        "y": 2.5,
+        "z": 2.8
+      },
+      "triangles": 632,
+      "materials": [
+        "wood_dark",
+        "wood",
+        "cream",
+        "red",
+        "white",
+        "grey",
+        "dark",
+        "orange",
+        "yellow"
+      ]
+    },
+    {
+      "name": "ShoppingStall",
+      "category": "common",
+      "file": "fbx/common/ShoppingStall.fbx",
+      "blender_object": "UTSAV_common_ShoppingStall",
+      "size_blender_m": {
+        "x": 3.4,
+        "y": 2.8,
+        "z": 3.45
+      },
+      "size_unity_m": {
+        "x": 3.4,
+        "y": 3.45,
+        "z": 2.8
+      },
+      "triangles": 476,
+      "materials": [
+        "wood_dark",
+        "wood",
+        "cream",
+        "teal",
+        "yellow",
+        "red",
+        "blue",
+        "pink",
+        "green",
+        "orange",
+        "grey"
+      ]
+    },
+    {
+      "name": "PerformanceStage",
+      "category": "common",
+      "file": "fbx/common/PerformanceStage.fbx",
+      "blender_object": "UTSAV_common_PerformanceStage",
+      "size_blender_m": {
+        "x": 8.6,
+        "y": 6.0,
+        "z": 5.7
+      },
+      "size_unity_m": {
+        "x": 8.6,
+        "y": 5.7,
+        "z": 6.0
+      },
+      "triangles": 544,
+      "materials": [
+        "dark",
+        "wood",
+        "grey",
+        "silver",
+        "purple",
+        "navy",
+        "cyan",
+        "black",
+        "yellow"
+      ]
+    },
+    {
+      "name": "EntranceGate",
+      "category": "common",
+      "file": "fbx/common/EntranceGate.fbx",
+      "blender_object": "UTSAV_common_EntranceGate",
+      "size_blender_m": {
+        "x": 5.1,
+        "y": 1.4,
+        "z": 4.1
+      },
+      "size_unity_m": {
+        "x": 5.1,
+        "y": 4.1,
+        "z": 1.4
+      },
+      "triangles": 260,
+      "materials": [
+        "dark",
+        "stone",
+        "cream",
+        "yellow",
+        "grey",
+        "wood_dark",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "name": "ExitGate",
+      "category": "common",
+      "file": "fbx/common/ExitGate.fbx",
+      "blender_object": "UTSAV_common_ExitGate",
+      "size_blender_m": {
+        "x": 5.1,
+        "y": 1.4,
+        "z": 4.1
+      },
+      "size_unity_m": {
+        "x": 5.1,
+        "y": 4.1,
+        "z": 1.4
+      },
+      "triangles": 260,
+      "materials": [
+        "dark",
+        "stone",
+        "cream",
+        "yellow",
+        "grey",
+        "wood_dark",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "name": "FirstAidBooth",
+      "category": "common",
+      "file": "fbx/common/FirstAidBooth.fbx",
+      "blender_object": "UTSAV_common_FirstAidBooth",
+      "size_blender_m": {
+        "x": 2.8,
+        "y": 2.8,
+        "z": 2.71
+      },
+      "size_unity_m": {
+        "x": 2.8,
+        "y": 2.71,
+        "z": 2.8
+      },
+      "triangles": 120,
+      "materials": [
+        "grey",
+        "white",
+        "red",
+        "blue",
+        "cyan"
+      ]
+    },
+    {
+      "name": "RestBench",
+      "category": "common",
+      "file": "fbx/common/RestBench.fbx",
+      "blender_object": "UTSAV_common_RestBench",
+      "size_blender_m": {
+        "x": 1.8,
+        "y": 0.51,
+        "z": 0.92
+      },
+      "size_unity_m": {
+        "x": 1.8,
+        "y": 0.92,
+        "z": 0.51
+      },
+      "triangles": 108,
+      "materials": [
+        "dark",
+        "wood"
+      ]
+    },
+    {
+      "name": "StreetLamp",
+      "category": "common",
+      "file": "fbx/common/StreetLamp.fbx",
+      "blender_object": "UTSAV_common_StreetLamp",
+      "size_blender_m": {
+        "x": 0.64,
+        "y": 0.64,
+        "z": 4.8
+      },
+      "size_unity_m": {
+        "x": 0.64,
+        "y": 4.8,
+        "z": 0.64
+      },
+      "triangles": 162,
+      "materials": [
+        "dark",
+        "grey",
+        "yellow"
+      ]
+    },
+    {
+      "name": "Barricade",
+      "category": "common",
+      "file": "fbx/common/Barricade.fbx",
+      "blender_object": "UTSAV_common_Barricade",
+      "size_blender_m": {
+        "x": 2.0,
+        "y": 0.668,
+        "z": 1.129
+      },
+      "size_unity_m": {
+        "x": 2.0,
+        "y": 1.129,
+        "z": 0.668
+      },
+      "triangles": 168,
+      "materials": [
+        "grey",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "name": "DirectionSignboard",
+      "category": "common",
+      "file": "fbx/common/DirectionSignboard.fbx",
+      "blender_object": "UTSAV_common_DirectionSignboard",
+      "size_blender_m": {
+        "x": 2.297,
+        "y": 0.5,
+        "z": 2.69
+      },
+      "size_unity_m": {
+        "x": 2.297,
+        "y": 2.69,
+        "z": 0.5
+      },
+      "triangles": 136,
+      "materials": [
+        "grey",
+        "dark",
+        "green",
+        "blue",
+        "yellow"
+      ]
+    },
+    {
+      "name": "Pedestrian",
+      "category": "common",
+      "file": "fbx/common/Pedestrian.fbx",
+      "blender_object": "UTSAV_common_Pedestrian",
+      "size_blender_m": {
+        "x": 0.68,
+        "y": 0.32,
+        "z": 1.79
+      },
+      "size_unity_m": {
+        "x": 0.68,
+        "y": 1.79,
+        "z": 0.32
+      },
+      "triangles": 280,
+      "materials": [
+        "navy",
+        "black",
+        "orange",
+        "skin",
+        "dark"
+      ]
+    },
+    {
+      "name": "ChristmasTree",
+      "category": "christmas",
+      "file": "fbx/christmas/ChristmasTree.fbx",
+      "blender_object": "UTSAV_christmas_ChristmasTree",
+      "size_blender_m": {
+        "x": 3.0,
+        "y": 3.0,
+        "z": 4.506
+      },
+      "size_unity_m": {
+        "x": 3.0,
+        "y": 4.506,
+        "z": 3.0
+      },
+      "triangles": 758,
+      "materials": [
+        "red",
+        "brown",
+        "green",
+        "gold",
+        "blue",
+        "pink",
+        "dark_green"
+      ]
+    },
+    {
+      "name": "ChristmasMarketStall",
+      "category": "christmas",
+      "file": "fbx/christmas/ChristmasMarketStall.fbx",
+      "blender_object": "UTSAV_christmas_ChristmasMarketStall",
+      "size_blender_m": {
+        "x": 3.7,
+        "y": 2.861,
+        "z": 3.5
+      },
+      "size_unity_m": {
+        "x": 3.7,
+        "y": 3.5,
+        "z": 2.861
+      },
+      "triangles": 748,
+      "materials": [
+        "wood_dark",
+        "wood",
+        "cream",
+        "red",
+        "white",
+        "yellow",
+        "dark_green",
+        "brown",
+        "gold",
+        "blue"
+      ]
+    },
+    {
+      "name": "GiftBoxes",
+      "category": "christmas",
+      "file": "fbx/christmas/GiftBoxes.fbx",
+      "blender_object": "UTSAV_christmas_GiftBoxes",
+      "size_blender_m": {
+        "x": 2.977,
+        "y": 1.938,
+        "z": 1.338
+      },
+      "size_unity_m": {
+        "x": 2.977,
+        "y": 1.338,
+        "z": 1.938
+      },
+      "triangles": 360,
+      "materials": [
+        "red",
+        "gold",
+        "green",
+        "white",
+        "blue",
+        "yellow",
+        "purple",
+        "silver",
+        "pink"
+      ]
+    },
+    {
+      "name": "SantaPavilion",
+      "category": "christmas",
+      "file": "fbx/christmas/SantaPavilion.fbx",
+      "blender_object": "UTSAV_christmas_SantaPavilion",
+      "size_blender_m": {
+        "x": 4.5,
+        "y": 4.3,
+        "z": 3.95
+      },
+      "size_unity_m": {
+        "x": 4.5,
+        "y": 3.95,
+        "z": 4.3
+      },
+      "triangles": 1526,
+      "materials": [
+        "wood_dark",
+        "wood",
+        "red",
+        "white",
+        "cream",
+        "yellow",
+        "black",
+        "skin",
+        "green",
+        "gold",
+        "blue"
+      ]
+    },
+    {
+      "name": "Snowman",
+      "category": "christmas",
+      "file": "fbx/christmas/Snowman.fbx",
+      "blender_object": "UTSAV_christmas_Snowman",
+      "size_blender_m": {
+        "x": 1.932,
+        "y": 1.2,
+        "z": 2.7
+      },
+      "size_unity_m": {
+        "x": 1.932,
+        "y": 2.7,
+        "z": 1.2
+      },
+      "triangles": 458,
+      "materials": [
+        "white",
+        "black",
+        "brown",
+        "orange",
+        "red"
+      ]
+    },
+    {
+      "name": "FestiveEntranceArch",
+      "category": "christmas",
+      "file": "fbx/christmas/FestiveEntranceArch.fbx",
+      "blender_object": "UTSAV_christmas_FestiveEntranceArch",
+      "size_blender_m": {
+        "x": 4.7,
+        "y": 0.767,
+        "z": 5.468
+      },
+      "size_unity_m": {
+        "x": 4.7,
+        "y": 5.468,
+        "z": 0.767
+      },
+      "triangles": 868,
+      "materials": [
+        "wood_dark",
+        "red",
+        "white",
+        "dark_green",
+        "gold"
+      ]
+    },
+    {
+      "name": "CountdownClockTower",
+      "category": "newyear",
+      "file": "fbx/newyear/CountdownClockTower.fbx",
+      "blender_object": "UTSAV_newyear_CountdownClockTower",
+      "size_blender_m": {
+        "x": 3.121,
+        "y": 3.121,
+        "z": 12.0
+      },
+      "size_unity_m": {
+        "x": 3.121,
+        "y": 12.0,
+        "z": 3.121
+      },
+      "triangles": 1702,
+      "materials": [
+        "stone",
+        "wood_dark",
+        "navy",
+        "gold",
+        "purple",
+        "white",
+        "black",
+        "yellow"
+      ]
+    },
+    {
+      "name": "CountdownStage",
+      "category": "newyear",
+      "file": "fbx/newyear/CountdownStage.fbx",
+      "blender_object": "UTSAV_newyear_CountdownStage",
+      "size_blender_m": {
+        "x": 10.1,
+        "y": 6.6,
+        "z": 8.7
+      },
+      "size_unity_m": {
+        "x": 10.1,
+        "y": 8.7,
+        "z": 6.6
+      },
+      "triangles": 760,
+      "materials": [
+        "dark",
+        "pink",
+        "grey",
+        "silver",
+        "black",
+        "cyan",
+        "gold",
+        "navy",
+        "yellow"
+      ]
+    },
+    {
+      "name": "CelebrationArch",
+      "category": "newyear",
+      "file": "fbx/newyear/CelebrationArch.fbx",
+      "blender_object": "UTSAV_newyear_CelebrationArch",
+      "size_blender_m": {
+        "x": 5.2,
+        "y": 0.8,
+        "z": 5.868
+      },
+      "size_unity_m": {
+        "x": 5.2,
+        "y": 5.868,
+        "z": 0.8
+      },
+      "triangles": 696,
+      "materials": [
+        "black",
+        "navy",
+        "gold",
+        "pink",
+        "cyan",
+        "yellow",
+        "purple",
+        "orange"
+      ]
+    },
+    {
+      "name": "DecorativeLightPole",
+      "category": "newyear",
+      "file": "fbx/newyear/DecorativeLightPole.fbx",
+      "blender_object": "UTSAV_newyear_DecorativeLightPole",
+      "size_blender_m": {
+        "x": 2.61,
+        "y": 2.28,
+        "z": 4.756
+      },
+      "size_unity_m": {
+        "x": 2.61,
+        "y": 4.756,
+        "z": 2.28
+      },
+      "triangles": 1064,
+      "materials": [
+        "dark",
+        "black",
+        "gold",
+        "pink",
+        "cyan",
+        "orange",
+        "purple",
+        "green",
+        "yellow"
+      ]
+    },
+    {
+      "name": "BalloonDecoration",
+      "category": "newyear",
+      "file": "fbx/newyear/BalloonDecoration.fbx",
+      "blender_object": "UTSAV_newyear_BalloonDecoration",
+      "size_blender_m": {
+        "x": 1.425,
+        "y": 1.338,
+        "z": 3.275
+      },
+      "size_unity_m": {
+        "x": 1.425,
+        "y": 3.275,
+        "z": 1.338
+      },
+      "triangles": 856,
+      "materials": [
+        "dark",
+        "red",
+        "white",
+        "yellow",
+        "blue",
+        "pink",
+        "green",
+        "purple",
+        "orange",
+        "cyan",
+        "gold"
+      ]
+    },
+    {
+      "name": "ConfettiBurst",
+      "category": "newyear",
+      "file": "fbx/newyear/ConfettiBurst.fbx",
+      "blender_object": "UTSAV_newyear_ConfettiBurst",
+      "size_blender_m": {
+        "x": 4.302,
+        "y": 4.232,
+        "z": 3.43
+      },
+      "size_unity_m": {
+        "x": 4.302,
+        "y": 3.43,
+        "z": 4.232
+      },
+      "triangles": 1736,
+      "materials": [
+        "dark",
+        "silver",
+        "red",
+        "yellow",
+        "cyan",
+        "pink",
+        "green",
+        "orange",
+        "purple",
+        "gold",
+        "white"
+      ]
+    },
+    {
+      "name": "NewYearPhotoBooth",
+      "category": "newyear",
+      "file": "fbx/newyear/NewYearPhotoBooth.fbx",
+      "blender_object": "UTSAV_newyear_NewYearPhotoBooth",
+      "size_blender_m": {
+        "x": 3.0,
+        "y": 2.461,
+        "z": 3.683
+      },
+      "size_unity_m": {
+        "x": 3.0,
+        "y": 3.683,
+        "z": 2.461
+      },
+      "triangles": 496,
+      "materials": [
+        "dark",
+        "navy",
+        "gold",
+        "purple",
+        "yellow",
+        "pink",
+        "black",
+        "grey",
+        "white",
+        "cyan"
+      ]
+    }
+  ]
+}
