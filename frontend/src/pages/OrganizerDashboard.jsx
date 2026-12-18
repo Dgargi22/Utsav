@@ -6,7 +6,9 @@ import { Badge, Card, StatCard } from '../components/ui.jsx';
 import { useEngine } from '../sim/EngineProvider.jsx';
 import { useSimClock } from '../sim/useSimClock.js';
 import { venueStats } from '../sim/analysis/layoutInsights.js';
-import { selectClosedEdges, setSpeed, setStatus, toggleEdgeClosed } from '../features/simulation/simulationSlice.js';
+import {
+  selectClosedEdges, setRoutingMode, setScenario, setSpeed, setStatus, setVisitorCount, toggleEdgeClosed,
+} from '../features/simulation/simulationSlice.js';
 import { setSelection, toggleViewportOption } from '../features/ui/uiSlice.js';
 import { edgeName, fmtInt, fmtM, fmtTime, nodeName } from '../lib/format.js';
 
@@ -16,6 +18,9 @@ export default function OrganizerDashboard() {
   const festivalId = venue.venue.id;
   const status = useSelector((s) => s.simulation.status);
   const speed = useSelector((s) => s.simulation.speed);
+  const visitorCount = useSelector((s) => s.simulation.visitorCount);
+  const routingMode = useSelector((s) => s.simulation.routingMode);
+  const scenario = useSelector((s) => s.simulation.scenario);
   const closed = useSelector(selectClosedEdges(festivalId));
   const { viewport, selection } = useSelector((s) => s.ui);
   const clock = useSimClock(engine);
@@ -24,6 +29,10 @@ export default function OrganizerDashboard() {
   const selNode = selection.type === 'node' ? venue.nodes.find((n) => n.id === selection.id) : null;
   const selAtt = selNode && venue.attractions.find((a) => a.nodeId === selNode.id);
   const toggle = (edgeId) => dispatch(toggleEdgeClosed({ festivalId, edgeId }));
+  const metrics = clock.metrics;
+  const scenarioOptions = festivalId === 'christmas-market'
+    ? [['none', 'Normal demand'], ['tree-crowding', 'Christmas tree crowding'], ['food-queue', 'Food queues'], ['exit-surge', 'Exit surge']]
+    : [['none', 'Normal demand'], ['countdown-surge', 'Countdown surge'], ['food-queue', 'Food queues'], ['exit-surge', 'Exit surge']];
 
   return (
     <div className="space-y-6">
@@ -33,6 +42,15 @@ export default function OrganizerDashboard() {
         <StatCard icon={Users} label="Attraction capacity" value={fmtInt(stats.attractionCapacity)} hint={`${stats.attractionCount} attractions`} />
         <StatCard icon={Footprints} label="Step-free pathways" value={`${Math.round(stats.stepFreeShare * 100)}%`} />
       </div>
+
+      {metrics && (
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <StatCard icon={Users} label="Arrived" value={fmtInt(metrics.arrived)} hint={`${visitorCount} visitors requested`} />
+          <StatCard icon={Footprints} label="Completed" value={fmtInt(metrics.completed)} hint={`${Math.round(metrics.completionRate * 100)}% completion`} />
+          <StatCard icon={Route} label="Average wait" value={`${metrics.averageWaitSeconds.toFixed(1)} s`} hint={`${fmtInt(metrics.queued)} queue entries`} />
+          <StatCard icon={Ruler} label="Peak occupancy" value={fmtInt(metrics.peakOccupancy)} hint="persons on one pathway" />
+        </div>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <Card className="p-3">
@@ -45,6 +63,25 @@ export default function OrganizerDashboard() {
               Speed
               <select value={speed} onChange={(e) => dispatch(setSpeed(Number(e.target.value)))} className="rounded-lg border border-white/15 bg-midnight-800 px-2 py-1.5">
                 {[1, 2, 5, 10].map((v) => <option key={v} value={v}>{v}x</option>)}
+              </select>
+            </label>
+            <label className="flex items-center gap-2 text-sm text-ivory-200">
+              Visitors
+              <select value={visitorCount} onChange={(e) => dispatch(setVisitorCount(Number(e.target.value)))} className="rounded-lg border border-white/15 bg-midnight-800 px-2 py-1.5">
+                {[50, 100, 150, 200].map((v) => <option key={v} value={v}>{v}</option>)}
+              </select>
+            </label>
+            <label className="flex items-center gap-2 text-sm text-ivory-200">
+              Routing
+              <select value={routingMode} onChange={(e) => dispatch(setRoutingMode(e.target.value))} className="rounded-lg border border-white/15 bg-midnight-800 px-2 py-1.5">
+                <option value="baseline">Shortest distance</option>
+                <option value="congestion">Congestion-aware</option>
+              </select>
+            </label>
+            <label className="flex items-center gap-2 text-sm text-ivory-200">
+              Scenario
+              <select value={scenario} onChange={(e) => dispatch(setScenario(e.target.value))} className="rounded-lg border border-white/15 bg-midnight-800 px-2 py-1.5">
+                {scenarioOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
             <div className="ml-auto flex flex-wrap items-center gap-2 text-sm">
@@ -65,7 +102,7 @@ export default function OrganizerDashboard() {
           </div>
           <p className="mt-3 flex items-start gap-2 text-xs text-ivory-300/70">
             <Info size={14} className="mt-0.5 shrink-0 text-gold-400" />
-            The simulation clock runs, but visitor agents are not implemented yet. Select a pathway on the map to close or reopen it.
+            Crowd values are calculated by the JavaScript engine. Select a pathway on the map to close or reopen it.
           </p>
         </Card>
 

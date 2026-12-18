@@ -23,9 +23,17 @@ export class VenueGraph {
   }
   isClosed(edgeId) { return this.closed.has(edgeId); }
 
-  /** Pathway states for viewports/Unity. Future fields: occupancy, congestion. */
-  getPathwayStates() {
+  /** Pathway states for viewports/Unity. */
+  getPathwayStates(occupancy = new Map()) {
     if (!this._pathwayCache) this._pathwayCache = this.venue.edges.map((e) => ({ id: e.id, blocked: this.closed.has(e.id) }));
+    for (let i = 0; i < this._pathwayCache.length; i++) {
+      const state = this._pathwayCache[i];
+      const count = occupancy.get(state.id) || 0;
+      const edge = this.edges.get(state.id);
+      state.occupancy = count;
+      state.congestion = Math.min(1, count / Math.max(1, edge.capacity));
+      state.blocked = this.closed.has(state.id);
+    }
     return this._pathwayCache;
   }
 

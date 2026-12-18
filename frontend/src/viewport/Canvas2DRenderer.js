@@ -110,14 +110,19 @@ export class Canvas2DRenderer {
     }
 
     ctx.lineCap = 'round';
+    const pathwayState = new Map((frame?.pathways || []).map((p) => [p.id, p]));
     for (const e of venue.edges) {
       const a = this.nodeById.get(e.from), c = this.nodeById.get(e.to);
       const [x1, y1] = this.toScreen(a.position.x, a.position.z), [x2, y2] = this.toScreen(c.position.x, c.position.z);
       const isClosed = closed.has(e.id);
+      const state = pathwayState.get(e.id);
+      const congestion = state?.congestion || 0;
       const isSel = selected?.type === 'edge' && selected.id === e.id;
       ctx.setLineDash([]);
       ctx.lineWidth = Math.max(2, e.width * this.scale);
-      ctx.strokeStyle = isClosed ? 'rgba(251,113,133,0.5)' : isSel ? 'rgba(241,194,75,0.55)' : 'rgba(233,223,195,0.2)';
+      ctx.strokeStyle = isClosed ? 'rgba(251,113,133,0.5)' : congestion > 0.75 ? 'rgba(251,113,133,0.85)'
+        : congestion > 0.45 ? 'rgba(245,158,11,0.8)' : congestion > 0.15 ? 'rgba(52,211,153,0.72)'
+          : isSel ? 'rgba(241,194,75,0.55)' : 'rgba(233,223,195,0.2)';
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
       if (showGraph) {
         ctx.lineWidth = 1.2;
@@ -179,6 +184,21 @@ export class Canvas2DRenderer {
       ctx.fillStyle = '#fff0bf';
       const { x: ax, z: az } = frame.agents;
       for (let i = 0; i < frame.agentCount; i++) { const [sx, sy] = this.toScreen(ax[i], az[i]); ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3); }
+    }
+
+    if (frame?.queues?.length) {
+      ctx.fillStyle = '#fb7185';
+      ctx.font = '700 10px "Plus Jakarta Sans Variable",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const queue of frame.queues) {
+        const n = this.nodeById.get(queue.nodeId);
+        if (!n) continue;
+        const [sx, sy] = this.toScreen(n.position.x, n.position.z);
+        ctx.beginPath(); ctx.arc(sx + 10, sy - 10, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#080c22'; ctx.fillText(String(queue.count), sx + 10, sy - 10);
+        ctx.fillStyle = '#fb7185';
+      }
     }
 
     // 10 m scale bar

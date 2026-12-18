@@ -18,6 +18,9 @@ export function EngineProvider({ festivalId, children }) {
   }, [venue]);
   const status = useSelector((s) => s.simulation.status);
   const speed = useSelector((s) => s.simulation.speed);
+  const visitorCount = useSelector((s) => s.simulation.visitorCount);
+  const routingMode = useSelector((s) => s.simulation.routingMode);
+  const scenario = useSelector((s) => s.simulation.scenario);
   const closed = useSelector(selectClosedEdges(festivalId));
 
   useEffect(() => {
@@ -34,6 +37,13 @@ export function EngineProvider({ festivalId, children }) {
   }, [value, status]);
   useEffect(() => { value?.engine.setClosedEdges(closed); }, [value, closed]);
   useEffect(() => { if (value) value.engine.setSpeed(speed); }, [value, speed]);
+  useEffect(() => {
+    if (!value) return;
+    value.engine.setVisitorCount(visitorCount);
+    value.engine.setRoutingMode(routingMode);
+    value.engine.setScenario(scenario);
+    value.engine.reset();
+  }, [value, visitorCount, routingMode, scenario]);
 
   return <EngineContext.Provider value={value}>{children}</EngineContext.Provider>;
 }

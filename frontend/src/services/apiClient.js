@@ -18,8 +18,15 @@ export async function apiRequest(path, { method = 'GET', body, timeoutMs = 15000
     const token = tokenProvider ? await tokenProvider() : null;
     if (token) headers.Authorization = `Bearer ${token}`;
     const res = await fetch(`${BASE}${path}`, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined, signal: ctrl.signal });
-    if (!res.ok) throw new ApiError(`Request failed (${res.status})`, { status: res.status, code: 'HTTP_ERROR' });
-    return res.status === 204 ? null : await res.json();
+    const data = res.status === 204 ? null : await res.json();
+    if (!res.ok) {
+      const apiError = data?.error;
+      throw new ApiError(apiError?.message || `Request failed (${res.status})`, {
+        status: res.status,
+        code: apiError?.code || 'HTTP_ERROR',
+      });
+    }
+    return data;
   } catch (e) {
     if (e instanceof ApiError) throw e;
     throw new ApiError(e.name === 'AbortError' ? 'Request timed out' : e.message, { code: 'NETWORK_ERROR' });

@@ -1,16 +1,20 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { LineChart } from 'lucide-react';
 import { Card, EmptyState, SectionHeading } from '../components/ui.jsx';
 import { useEngine } from '../sim/EngineProvider.jsx';
 import { edgeName } from '../lib/format.js';
+import { runScenarioComparison } from '../sim/engine/SimulationEngine.js';
+import { runAdded } from '../features/analytics/analyticsSlice.js';
 
 const AXIS = { stroke: '#b3bde6', fontSize: 11 };
 const TIP = { contentStyle: { background: '#0d1432', border: '1px solid rgba(255,255,255,.15)', borderRadius: 8, color: '#fbf7ec' } };
 
 export default function AnalyticsPage() {
   const { venue } = useEngine();
+  const dispatch = useDispatch();
+  const simulation = useSelector((s) => s.simulation);
   const runs = useSelector((s) => s.analytics.runs).filter((r) => r.festivalId === venue.venue.id);
   const baseline = [...runs].reverse().find((r) => r.label === 'baseline');
   const optimized = [...runs].reverse().find((r) => r.label === 'optimized');
@@ -24,6 +28,26 @@ export default function AnalyticsPage() {
     return bins.map(([label, max]) => { const m = venue.edges.filter((e) => e.width > prev && e.width <= max); prev = max; return { label, count: m.length, length: Math.round(m.reduce((s, e) => s + e.distance, 0)) }; });
   }, [venue]);
   const metricKeys = baseline && optimized ? [...new Set([...Object.keys(baseline.metrics), ...Object.keys(optimized.metrics)])] : [];
+  const runComparison = () => {
+    const result = runScenarioComparison(venue, {
+      count: simulation.visitorCount, seed: 42, duration: 300, scenario: simulation.scenario,
+    });
+    const createdAt = new Date().toISOString();
+    const id = `${venue.venue.id}-${Date.now()}`;
+    dispatch(runAdded({ id: `${id}-baseline`, festivalId: venue.venue.id, label: 'baseline', createdAt, metrics: result.baseline }));
+    dispatch(runAdded({ id: `${id}-optimized`, festivalId: venue.venue.id, label: 'optimized', createdAt, metrics: result.optimized }));
+  };
+  const exportRuns = (format) => {
+    const rows = [baseline, optimized].filter(Boolean);
+    const content = format === 'json' ? JSON.stringify(rows, null, 2)
+      : ['label,metric,value', ...rows.flatMap((run) => Object.entries(run.metrics).map(([key, value]) => `${run.label},${key},${value}`))].join('\n');
+    const url = URL.createObjectURL(new Blob([content], { type: format === 'json' ? 'application/json' : 'text/csv' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `${venue.venue.id}-routing.${format}`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="space-y-8">
@@ -74,11 +98,22 @@ export default function AnalyticsPage() {
         </Card>
       </div>
 
-      <SectionHeading title="Baseline and optimized runs">Compare a baseline simulation with an optimized one once runs exist.</SectionHeading>
+      <SectionHeading title="Baseline and optimized runs">
+        Compare identical pre-generated demand (seed 42, 300 s, current visitor count and scenario).
+      </SectionHeading>
       <Card className="p-5">
+        <div className="mb-4 flex flex-wrap gap-2">
+          <button type="button" className="btn-gold" onClick={runComparison}>Run comparison</button>
+          {baseline && optimized && (
+            <>
+              <button type="button" className="btn-ghost" onClick={() => exportRuns('csv')}>Export CSV</button>
+              <button type="button" className="btn-ghost" onClick={() => exportRuns('json')}>Export JSON</button>
+            </>
+          )}
+        </div>
         {!(baseline && optimized) ? (
           <EmptyState icon={LineChart} title="No simulation runs yet">
-            Run results will appear here after the agent simulation is built or when runs are loaded from the AWS API.
+            Run the comparison to calculate baseline and congestion-aware metrics for the current scenario.
           </EmptyState>
         ) : (
           <table className="w-full text-left text-sm">

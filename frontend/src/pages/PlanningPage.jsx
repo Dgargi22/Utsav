@@ -6,18 +6,35 @@ import { useEngine } from '../sim/EngineProvider.jsx';
 import { computeLayoutInsights } from '../sim/analysis/layoutInsights.js';
 import { selectClosedEdges } from '../features/simulation/simulationSlice.js';
 import { fetchRecommendations } from '../features/planning/planningSlice.js';
+import { useSimClock } from '../sim/useSimClock.js';
 
 export default function PlanningPage() {
-  const { venue, graph } = useEngine();
+  const { venue, graph, engine } = useEngine();
   const dispatch = useDispatch();
   const closed = useSelector(selectClosedEdges(venue.venue.id));
-  const { status, recommendations, error } = useSelector((s) => s.planning);
+  const { status, recommendations, source, modelId, error } = useSelector((s) => s.planning);
+  const clock = useSimClock(engine);
   const insights = useMemo(() => computeLayoutInsights(venue, graph, closed), [venue, graph, closed]);
 
-  const request = () => dispatch(fetchRecommendations({
-    festivalId: venue.venue.id, schemaVersion: venue.schemaVersion, venueRevision: venue.venueRevision, closedEdgeIds: closed,
-    layoutInsights: insights.map(({ id, title, detail }) => ({ id, title, detail })),
-  }));
+  const request = () => {
+    const hotspots = [...engine.edgeOccupancy.entries()].map(([edgeId, occupancy]) => {
+      const edge = venue.edges.find((e) => e.id === edgeId);
+      return { edgeId, occupancy, capacity: edge?.capacity, ratio: edge ? occupancy / Math.max(1, edge.capacity) : 0 };
+    }).sort((a, b) => b.ratio - a.ratio).slice(0, 10);
+    dispatch(fetchRecommendations({
+      metrics: clock.metrics || {},
+      congestionHotspots: hotspots,
+      closures: closed,
+      festivalContext: {
+        festivalId: venue.venue.id,
+        festivalName: venue.venue.name,
+        festivalType: venue.venue.festivalType,
+        schemaVersion: venue.schemaVersion,
+        venueRevision: venue.venueRevision,
+        layoutInsights: insights.map(({ id, title, detail }) => ({ id, title, detail })),
+      },
+    }));
+  };
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -55,14 +72,20 @@ export default function PlanningPage() {
             )}
             {status === 'succeeded' && recommendations.length === 0 && <EmptyState icon={Lightbulb} title="No recommendations returned">The service responded without suggestions for this layout.</EmptyState>}
             {status === 'succeeded' && (
-              <ul className="space-y-3">
-                {recommendations.map((r) => (
-                  <li key={r.id ?? r.title} className="rounded-xl border border-white/10 p-4">
-                    <p className="font-semibold text-ivory-50">{r.title}</p>
-                    <p className="mt-1 text-sm text-ivory-300/85">{r.detail}</p>
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <p className="mb-3 text-xs text-ivory-300/70">
+                  Source: <span className="text-emerald-300">{source === 'aws-bedrock' ? 'AWS Bedrock' : source}</span>
+                  {modelId && <> · Model {modelId}</>}
+                </p>
+                <ul className="space-y-3">
+                  {recommendations.map((r) => (
+                    <li key={r.id ?? r.title} className="rounded-xl border border-white/10 p-4">
+                      <p className="font-semibold text-ivory-50">{r.title}</p>
+                      <p className="mt-1 text-sm text-ivory-300/85">{r.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         </Card>
