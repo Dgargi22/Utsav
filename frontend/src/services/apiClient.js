@@ -1,0 +1,29 @@
+const BASE = (import.meta.env?.VITE_API_BASE_URL || '').replace(/\/$/, '');
+let tokenProvider = null;
+
+export class ApiError extends Error {
+  constructor(message, { status, code } = {}) { super(message); this.name = 'ApiError'; this.status = status; this.code = code; }
+}
+export const isApiConfigured = () => BASE.length > 0;
+export const setAuthTokenProvider = (fn) => { tokenProvider = fn; }; // e.g. Cognito later
+
+export async function apiRequest(path, { method = 'GET', body, timeoutMs = 15000, signal } = {}) {
+  if (!BASE) throw new ApiError('AWS API is not configured. Set VITE_API_BASE_URL in frontend/.env.', { code: 'API_NOT_CONFIGURED' });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  signal?.addEventListener('abort', () => ctrl.abort());
+  try {
+    const headers = { Accept: 'application/json' };
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const token = tokenProvider ? await tokenProvider() : null;
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(`${BASE}${path}`, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined, signal: ctrl.signal });
+    if (!res.ok) throw new ApiError(`Request failed (${res.status})`, { status: res.status, code: 'HTTP_ERROR' });
+    return res.status === 204 ? null : await res.json();
+  } catch (e) {
+    if (e instanceof ApiError) throw e;
+    throw new ApiError(e.name === 'AbortError' ? 'Request timed out' : e.message, { code: 'NETWORK_ERROR' });
+  } finally {
+    clearTimeout(timer);
+  }
+}

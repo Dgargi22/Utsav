@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://utsav.example/schemas/venue/1.0.0",
+  "title": "Utsav Venue",
+  "description": "Shared venue description consumed by React, Unity and AWS. Ground plane is Unity XZ in meters (+Z = north/up on the 2D map). Pathway distance must equal the straight-line distance between node positions.",
+  "type": "object",
+  "required": ["schemaVersion", "venueRevision", "venue", "world", "defaults", "nodes", "edges", "attractions"],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$", "description": "Semantic version. Major bump = breaking change." },
+    "venueRevision": { "type": "integer", "minimum": 1 },
+    "venue": {
+      "type": "object",
+      "required": ["id", "name", "festivalType", "description"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "festivalType": { "type": "string", "description": "e.g. christmas, new_year, diwali, dussehra" },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "theme": { "type": "object", "properties": { "primary": { "type": "string" }, "accent": { "type": "string" } } }
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": ["units", "coordinateSystem", "bounds"],
+      "properties": {
+        "units": { "const": "meters" },
+        "coordinateSystem": { "const": "unity-xz" },
+        "bounds": {
+          "type": "object",
+          "required": ["minX", "maxX", "minZ", "maxZ"],
+          "properties": { "minX": { "type": "number" }, "maxX": { "type": "number" }, "minZ": { "type": "number" }, "maxZ": { "type": "number" } }
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Modelling assumptions used to derive edge capacity. Not measured data.",
+      "required": ["maxDensityPerM2", "freeWalkSpeedMps", "specificFlowPerMeterSecond"],
+      "properties": {
+        "maxDensityPerM2": { "type": "number" },
+        "freeWalkSpeedMps": { "type": "number" },
+        "specificFlowPerMeterSecond": { "type": "number" }
+      }
+    },
+    "nodes": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/node" } },
+    "edges": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/edge" } },
+    "attractions": { "type": "array", "items": { "$ref": "#/$defs/attraction" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$", "description": "Stable identifier. Never reuse or rename." },
+    "assetRef": {
+      "type": "object",
+      "required": ["category", "name", "file"],
+      "properties": { "category": { "enum": ["common", "christmas", "newyear"] }, "name": { "type": "string" }, "file": { "type": "string", "description": "Path relative to the Blender output folder (matches asset_manifest.json)." } }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "name", "position", "capacity", "accessible"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["entrance", "exit", "attraction", "junction"] },
+        "name": { "type": "string" },
+        "position": { "type": "object", "required": ["x", "z"], "properties": { "x": { "type": "number" }, "z": { "type": "number" } } },
+        "capacity": { "type": "number", "exclusiveMinimum": 0, "description": "Max persons at the node." },
+        "accessible": { "type": "boolean" },
+        "attractionId": { "$ref": "#/$defs/id" },
+        "assetRef": { "$ref": "#/$defs/assetRef" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "from", "to", "distance", "width", "capacity", "accessible", "blocked"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "from": { "$ref": "#/$defs/id" },
+        "to": { "$ref": "#/$defs/id" },
+        "bidirectional": { "type": "boolean", "default": true },
+        "distance": { "type": "number", "description": "Meters; equals node-to-node straight-line distance." },
+        "width": { "type": "number", "exclusiveMinimum": 0, "description": "Meters." },
+        "capacity": { "type": "integer", "description": "Max simultaneous persons = distance x width x maxDensityPerM2." },
+        "flowCapacity": { "type": "number", "description": "Persons per second = width x specificFlowPerMeterSecond." },
+        "accessible": { "type": "boolean", "description": "Step-free." },
+        "blocked": { "type": "boolean", "description": "Initial closed state." },
+        "surface": { "enum": ["paved", "plaza", "cobble", "gravel", "stairs"] },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "attraction": {
+      "type": "object",
+      "required": ["id", "nodeId", "type", "name", "capacity", "dwellSeconds", "popularity"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "nodeId": { "$ref": "#/$defs/id" },
+        "type": { "type": "string" },
+        "name": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "dwellSeconds": { "type": "object", "required": ["min", "max"], "properties": { "min": { "type": "number" }, "max": { "type": "number" } } },
+        "popularity": { "type": "number", "minimum": 0, "maximum": 1, "description": "Relative attraction weight (modelling input)." },
+        "assetRef": { "$ref": "#/$defs/assetRef" }
+      }
+    }
+  }
+}
