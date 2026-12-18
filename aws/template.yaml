@@ -1,0 +1,121 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Utsav lightweight routing and Bedrock planning API
+
+Parameters:
+  CorsOrigin:
+    Type: String
+    Default: '*'
+  BedrockModelId:
+    Type: String
+    Default: anthropic.claude-3-haiku-20240307-v1:0
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Architectures: [x86_64]
+    Timeout: 10
+    MemorySize: 128
+    Environment:
+      Variables:
+        CORS_ORIGIN: !Ref CorsOrigin
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+
+Resources:
+  UtsavApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors:
+        AllowMethods: "'POST,OPTIONS'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowOrigin: !Sub "'${CorsOrigin}'"
+      MethodSettings:
+        - ResourcePath: /*
+          HttpMethod: '*'
+          ThrottlingBurstLimit: 50
+          ThrottlingRateLimit: 25
+      Models:
+        OptimizeRequest:
+          type: object
+          required: [venue, source, destination]
+          additionalProperties: true
+          properties:
+            source: {type: string}
+            destination: {type: string}
+            accessibleOnly: {type: boolean}
+            closures: {type: array, items: {type: string}}
+            occupancy: {type: object, additionalProperties: {type: number, minimum: 0}}
+            waiting: {type: object, additionalProperties: {type: number, minimum: 0}}
+            venue:
+              type: object
+              required: [nodes, edges, defaults]
+              properties:
+                nodes: {type: array, maxItems: 100}
+                edges: {type: array, maxItems: 250}
+                defaults: {type: object}
+        RecommendationsRequest:
+          type: object
+          required: [metrics, festivalContext]
+          additionalProperties: true
+          properties:
+            metrics: {type: object, additionalProperties: {type: number, minimum: 0}}
+            congestionHotspots:
+              type: array
+              items:
+                type: object
+                required: [edgeId, occupancy]
+                properties:
+                  edgeId: {type: string}
+                  occupancy: {type: number, minimum: 0}
+            closures: {type: array, items: {type: string}}
+            festivalContext: {type: object}
+
+  OptimizeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: src/handlers/optimize.handler
+      Description: Congestion-aware venue route calculation
+      ReservedConcurrentExecutions: 5
+      Events:
+        Optimize:
+          Type: Api
+          Properties:
+            RestApiId: !Ref UtsavApi
+            Path: /optimize
+            Method: POST
+            RequestModel:
+              Model: OptimizeRequest
+              Required: true
+
+  RecommendationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: src/handlers/recommendations.handler
+      Description: Grounded Bedrock organizer recommendations
+      Timeout: 30
+      MemorySize: 256
+      ReservedConcurrentExecutions: 3
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource: !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModelId}
+      Events:
+        Recommendations:
+          Type: Api
+          Properties:
+            RestApiId: !Ref UtsavApi
+            Path: /recommendations
+            Method: POST
+            RequestModel:
+              Model: RecommendationsRequest
+              Required: true
+
+Outputs:
+  ApiBaseUrl:
+    Description: Set this value as VITE_API_BASE_URL
+    Value: !Sub https://${UtsavApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/prod
