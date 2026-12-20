@@ -239,4 +239,4 @@ Never commit API keys, AWS credentials or activation files.
   guarantees or live venue sensor data.
 - Cloud responses are optional and are not fabricated when unavailable.
 
-See [DEMO.md](DEMO.md) for a concise demonstration flow.
+
