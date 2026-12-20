@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/plus-jakarta-sans';
 import './index.css';
+import './festivalThemes.css';
 import App from './App.jsx';
 import { store } from './app/store.js';
 

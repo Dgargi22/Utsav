@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   viewport: { showGraph: true, showLabels: true, showAgents: true },
+  animationsEnabled: true,
   selection: { type: null, id: null },
   visitor: { accessibleOnly: false, sourceNodeId: null, destinationNodeId: null, routeMode: 'baseline' },
 };
@@ -16,8 +17,9 @@ const slice = createSlice({
     setDestination(state, { payload }) { state.visitor.destinationNodeId = payload; },
     setSource(state, { payload }) { state.visitor.sourceNodeId = payload; },
     setVisitorRouteMode(state, { payload }) { state.visitor.routeMode = payload; },
+    toggleAnimations(state) { state.animationsEnabled = !state.animationsEnabled; },
     resetUi(state) { state.selection = initialState.selection; state.visitor = initialState.visitor; },
   },
 });
-export const { toggleViewportOption, setSelection, setAccessibleOnly, setDestination, setSource, setVisitorRouteMode, resetUi } = slice.actions;
+export const { toggleViewportOption, setSelection, setAccessibleOnly, setDestination, setSource, setVisitorRouteMode, toggleAnimations, resetUi } = slice.actions;
 export default slice.reducer;

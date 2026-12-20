@@ -11,15 +11,16 @@ export const fetchRecommendations = createAsyncThunk('planning/fetch', async (pa
 
 const slice = createSlice({
   name: 'planning',
-  initialState: { status: 'idle', recommendations: [], source: null, modelId: null, error: null },
-  reducers: { planningReset(state) { state.status = 'idle'; state.recommendations = []; state.source = null; state.modelId = null; state.error = null; } },
+  initialState: { status: 'idle', recommendations: [], source: null, modelId: null, warning: null, error: null },
+  reducers: { planningReset(state) { state.status = 'idle'; state.recommendations = []; state.source = null; state.modelId = null; state.warning = null; state.error = null; } },
   extraReducers: (b) => {
-    b.addCase(fetchRecommendations.pending, (s) => { s.status = 'loading'; s.error = null; });
+    b.addCase(fetchRecommendations.pending, (s) => { s.status = 'loading'; s.warning = null; s.error = null; });
     b.addCase(fetchRecommendations.fulfilled, (s, { payload }) => {
       s.status = 'succeeded';
       s.recommendations = payload.recommendations;
       s.source = payload.source;
       s.modelId = payload.modelId;
+      s.warning = payload.warning || null;
     });
     b.addCase(fetchRecommendations.rejected, (s, { payload, error }) => {
       s.status = 'failed';

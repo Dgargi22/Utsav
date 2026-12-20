@@ -1,13 +1,17 @@
 const BASE = (import.meta.env?.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const MODE = (import.meta.env?.VITE_API_MODE || 'local').toLowerCase();
 let tokenProvider = null;
 
 export class ApiError extends Error {
   constructor(message, { status, code } = {}) { super(message); this.name = 'ApiError'; this.status = status; this.code = code; }
 }
-export const isApiConfigured = () => BASE.length > 0;
+export const getApiMode = () => MODE === 'aws' ? 'aws' : 'local';
+export const isAwsMode = () => getApiMode() === 'aws';
+export const isApiConfigured = () => isAwsMode() && BASE.length > 0;
 export const setAuthTokenProvider = (fn) => { tokenProvider = fn; }; // e.g. Cognito later
 
 export async function apiRequest(path, { method = 'GET', body, timeoutMs = 15000, signal } = {}) {
+  if (!isAwsMode()) throw new ApiError('AWS API is disabled in local mode.', { code: 'AWS_DISABLED' });
   if (!BASE) throw new ApiError('AWS API is not configured. Set VITE_API_BASE_URL in frontend/.env.', { code: 'API_NOT_CONFIGURED' });
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);

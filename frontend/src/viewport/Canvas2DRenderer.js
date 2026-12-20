@@ -1,4 +1,4 @@
-// Pure canvas renderer. World = Unity XZ meters; +Z is up on screen. No React, no simulation logic.
+// Pure canvas renderer. World = venue XZ meters; +Z is up on screen. No React, no simulation logic.
 const NODE_STYLE = {
   entrance: { fill: '#34d399', r: 2.4, label: 'IN' },
   exit: { fill: '#fb7185', r: 2.4, label: 'OUT' },

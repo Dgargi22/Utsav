@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/UTSAV/Scenes/ChristmasFestival.unity
+    guid: 3bb1e367ffcd917449164cf7e029c87d
+  - enabled: 1
+    path: Assets/UTSAV/Scenes/NewYearFestival.unity
+    guid: d43d31160a74bf74ab703d2f83440efb
+  m_configObjects: {}

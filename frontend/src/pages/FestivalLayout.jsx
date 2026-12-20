@@ -13,7 +13,7 @@ const TABS = [
   ['organizer', 'Organizer', LayoutDashboard],
   ['visitor', 'Visitor', Navigation],
   ['analytics', 'Analytics', BarChart3],
-  ['planning', 'AI planning', Brain],
+  ['planning', 'Recommendations', Brain],
 ];
 
 export default function FestivalLayout() {
@@ -32,13 +32,14 @@ export default function FestivalLayout() {
   }, [dispatch, festivalId, venue]);
 
   if (!venue) return <Navigate to="/festivals" replace />;
-  const tab = ({ isActive }) => `flex items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${isActive ? 'bg-gold-400 text-midnight-950' : 'text-ivory-200 hover:bg-white/5'}`;
+  const tab = ({ isActive }) => `flex items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition ${isActive ? 'bg-gold-400 text-midnight-950 shadow-sm' : 'text-ivory-200 hover:bg-white/5'}`;
 
   return (
     <EngineProvider festivalId={festivalId}>
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
+            <p className="panel-kicker">Digital twin workspace</p>
             <h1 className="font-display text-3xl font-semibold text-ivory-50">{venue.venue.name}</h1>
             <div className="mt-2 flex flex-wrap gap-2 text-sm">
               {VENUE_LIST.filter((v) => v.venue.id !== festivalId).map((v) => (
@@ -48,7 +49,7 @@ export default function FestivalLayout() {
               ))}
             </div>
           </div>
-          <nav className="flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-midnight-900/70 p-1" aria-label="Festival sections">
+          <nav className="flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-midnight-900/80 p-1 shadow-lg shadow-black/15" aria-label="Festival sections">
             {TABS.map(([to, label, Icon]) => (
               <NavLink key={to} to={`/festival/${festivalId}/${to}`} className={tab}><Icon size={16} />{label}</NavLink>
             ))}

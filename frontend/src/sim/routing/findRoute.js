@@ -80,7 +80,9 @@ export function findRoute(graph, startId, destinationId, options = {}) {
     cursor = step.nodeId;
     nodes.unshift(cursor);
   }
-  const estimatedSeconds = edges.reduce((sum, id) => sum + graph.getEdge(id).distance / (graph.venue.defaults.freeWalkSpeedMps || 1.34), 0);
+  const estimatedSeconds = mode === 'congestion'
+    ? dist.get(destinationId)
+    : edges.reduce((sum, id) => sum + graph.getEdge(id).distance / (graph.venue.defaults.freeWalkSpeedMps || 1.34), 0);
   return { nodes, edges, estimatedSeconds, cost: dist.get(destinationId) };
 }
 

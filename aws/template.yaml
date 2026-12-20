@@ -5,14 +5,14 @@ Description: Utsav lightweight routing and Bedrock planning API
 Parameters:
   CorsOrigin:
     Type: String
-    Default: '*'
+    Default: 'http://localhost:5173'
   BedrockModelId:
     Type: String
-    Default: anthropic.claude-3-haiku-20240307-v1:0
+    Default: anthropic.claude-haiku-4-5-20251001-v1:0
 
 Globals:
   Function:
-    Runtime: nodejs20.x
+    Runtime: nodejs24.x
     Architectures: [x86_64]
     Timeout: 10
     MemorySize: 128
@@ -22,6 +22,18 @@ Globals:
         BEDROCK_MODEL_ID: !Ref BedrockModelId
 
 Resources:
+  OptimizeLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/utsav-optimize
+      RetentionInDays: 14
+
+  RecommendationsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/utsav-recommendations
+      RetentionInDays: 14
+
   UtsavApi:
     Type: AWS::Serverless::Api
     Properties:
@@ -78,6 +90,8 @@ Resources:
       Handler: src/handlers/optimize.handler
       Description: Congestion-aware venue route calculation
       ReservedConcurrentExecutions: 5
+      LoggingConfig:
+        LogGroup: !Ref OptimizeLogGroup
       Events:
         Optimize:
           Type: Api
@@ -98,6 +112,8 @@ Resources:
       Timeout: 30
       MemorySize: 256
       ReservedConcurrentExecutions: 3
+      LoggingConfig:
+        LogGroup: !Ref RecommendationsLogGroup
       Policies:
         - Version: '2012-10-17'
           Statement:

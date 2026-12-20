@@ -23,7 +23,7 @@ export class VenueGraph {
   }
   isClosed(edgeId) { return this.closed.has(edgeId); }
 
-  /** Pathway states for viewports/Unity. */
+  /** Pathway states for the viewport. */
   getPathwayStates(occupancy = new Map()) {
     if (!this._pathwayCache) this._pathwayCache = this.venue.edges.map((e) => ({ id: e.id, blocked: this.closed.has(e.id) }));
     for (let i = 0; i < this._pathwayCache.length; i++) {

@@ -1,0 +1,873 @@
+{
+  "schemaVersion": "1.0.0",
+  "venueRevision": 1,
+  "venue": {
+    "id": "new-year-celebration",
+    "name": "New Year Celebration",
+    "festivalType": "new_year",
+    "tagline": "A wide plaza, a clock tower and one narrow neck to the countdown stage.",
+    "description": "A west-to-east venue where most paths converge on the countdown stage; the main avenue narrows to a 3 m neck before the stage, with wider north and south alternatives.",
+    "theme": {
+      "primary": "#1b1f6b",
+      "accent": "#f1c24b"
+    }
+  },
+  "world": {
+    "units": "meters",
+    "coordinateSystem": "unity-xz",
+    "bounds": {
+      "minX": -74,
+      "maxX": 74,
+      "minZ": -50,
+      "maxZ": 48
+    }
+  },
+  "defaults": {
+    "maxDensityPerM2": 2,
+    "freeWalkSpeedMps": 1.34,
+    "specificFlowPerMeterSecond": 1.3
+  },
+  "nodes": [
+    {
+      "id": "nye.entrance",
+      "type": "entrance",
+      "name": "Main Entrance Gate",
+      "position": {
+        "x": -64,
+        "z": 0
+      },
+      "capacity": 800,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "EntranceGate",
+        "file": "fbx/common/EntranceGate.fbx"
+      }
+    },
+    {
+      "id": "nye.gate_plaza",
+      "type": "junction",
+      "name": "Entry Concourse",
+      "position": {
+        "x": -52,
+        "z": 0
+      },
+      "capacity": 200,
+      "accessible": true
+    },
+    {
+      "id": "nye.plaza",
+      "type": "attraction",
+      "name": "Celebration Plaza",
+      "position": {
+        "x": -20,
+        "z": 0
+      },
+      "capacity": 3000,
+      "accessible": true,
+      "assetRef": {
+        "category": "newyear",
+        "name": "CelebrationArch",
+        "file": "fbx/newyear/CelebrationArch.fbx"
+      },
+      "attractionId": "nye.att.plaza"
+    },
+    {
+      "id": "nye.clock_junction",
+      "type": "junction",
+      "name": "Clock Tower Junction",
+      "position": {
+        "x": 6,
+        "z": 0
+      },
+      "capacity": 120,
+      "accessible": true
+    },
+    {
+      "id": "nye.clock_tower",
+      "type": "attraction",
+      "name": "Countdown Clock Tower",
+      "position": {
+        "x": 6,
+        "z": -8
+      },
+      "capacity": 400,
+      "accessible": true,
+      "assetRef": {
+        "category": "newyear",
+        "name": "CountdownClockTower",
+        "file": "fbx/newyear/CountdownClockTower.fbx"
+      },
+      "attractionId": "nye.att.clock_tower"
+    },
+    {
+      "id": "nye.neck_west",
+      "type": "junction",
+      "name": "Stage Approach West",
+      "position": {
+        "x": 24,
+        "z": 0
+      },
+      "capacity": 80,
+      "accessible": true
+    },
+    {
+      "id": "nye.neck_east",
+      "type": "junction",
+      "name": "Stage Approach East",
+      "position": {
+        "x": 34,
+        "z": 0
+      },
+      "capacity": 80,
+      "accessible": true
+    },
+    {
+      "id": "nye.stage",
+      "type": "attraction",
+      "name": "Countdown Stage",
+      "position": {
+        "x": 46,
+        "z": 0
+      },
+      "capacity": 2500,
+      "accessible": true,
+      "assetRef": {
+        "category": "newyear",
+        "name": "CountdownStage",
+        "file": "fbx/newyear/CountdownStage.fbx"
+      },
+      "attractionId": "nye.att.stage"
+    },
+    {
+      "id": "nye.north_1",
+      "type": "junction",
+      "name": "North Junction 1",
+      "position": {
+        "x": -8,
+        "z": 24
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "nye.north_2",
+      "type": "junction",
+      "name": "North Junction 2",
+      "position": {
+        "x": 16,
+        "z": 28
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "nye.north_3",
+      "type": "junction",
+      "name": "North Junction 3",
+      "position": {
+        "x": 38,
+        "z": 24
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "nye.south_1",
+      "type": "junction",
+      "name": "South Junction 1",
+      "position": {
+        "x": -8,
+        "z": -24
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "nye.south_2",
+      "type": "junction",
+      "name": "South Junction 2",
+      "position": {
+        "x": 16,
+        "z": -28
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "nye.south_3",
+      "type": "junction",
+      "name": "South Junction 3",
+      "position": {
+        "x": 38,
+        "z": -24
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "nye.food_a",
+      "type": "attraction",
+      "name": "North Food Stalls",
+      "position": {
+        "x": 16,
+        "z": 38
+      },
+      "capacity": 200,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "FoodStall",
+        "file": "fbx/common/FoodStall.fbx"
+      },
+      "attractionId": "nye.att.food_a"
+    },
+    {
+      "id": "nye.food_b",
+      "type": "attraction",
+      "name": "South Food Stalls",
+      "position": {
+        "x": -32,
+        "z": -28
+      },
+      "capacity": 200,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "FoodStall",
+        "file": "fbx/common/FoodStall.fbx"
+      },
+      "attractionId": "nye.att.food_b"
+    },
+    {
+      "id": "nye.photo_booth",
+      "type": "attraction",
+      "name": "Photo Booth",
+      "position": {
+        "x": 16,
+        "z": -40
+      },
+      "capacity": 40,
+      "accessible": true,
+      "assetRef": {
+        "category": "newyear",
+        "name": "NewYearPhotoBooth",
+        "file": "fbx/newyear/NewYearPhotoBooth.fbx"
+      },
+      "attractionId": "nye.att.photo_booth"
+    },
+    {
+      "id": "nye.rest_area",
+      "type": "attraction",
+      "name": "Rest Area",
+      "position": {
+        "x": -8,
+        "z": -38
+      },
+      "capacity": 80,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "RestBench",
+        "file": "fbx/common/RestBench.fbx"
+      },
+      "attractionId": "nye.att.rest_area"
+    },
+    {
+      "id": "nye.first_aid",
+      "type": "attraction",
+      "name": "First-Aid Station",
+      "position": {
+        "x": -8,
+        "z": 38
+      },
+      "capacity": 20,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "FirstAidBooth",
+        "file": "fbx/common/FirstAidBooth.fbx"
+      },
+      "attractionId": "nye.att.first_aid"
+    },
+    {
+      "id": "nye.exit_ne",
+      "type": "exit",
+      "name": "North-East Exit Gate",
+      "position": {
+        "x": 64,
+        "z": 36
+      },
+      "capacity": 600,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "ExitGate",
+        "file": "fbx/common/ExitGate.fbx"
+      }
+    },
+    {
+      "id": "nye.exit_se",
+      "type": "exit",
+      "name": "South-East Exit Gate",
+      "position": {
+        "x": 64,
+        "z": -36
+      },
+      "capacity": 600,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "ExitGate",
+        "file": "fbx/common/ExitGate.fbx"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "nye.entrance__nye.gate_plaza",
+      "from": "nye.entrance",
+      "to": "nye.gate_plaza",
+      "bidirectional": true,
+      "distance": 12,
+      "width": 8,
+      "capacity": 192,
+      "flowCapacity": 10.4,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route"
+      ]
+    },
+    {
+      "id": "nye.gate_plaza__nye.plaza",
+      "from": "nye.gate_plaza",
+      "to": "nye.plaza",
+      "bidirectional": true,
+      "distance": 32,
+      "width": 5,
+      "capacity": 320,
+      "flowCapacity": 6.5,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route"
+      ]
+    },
+    {
+      "id": "nye.plaza__nye.clock_junction",
+      "from": "nye.plaza",
+      "to": "nye.clock_junction",
+      "bidirectional": true,
+      "distance": 26,
+      "width": 6,
+      "capacity": 312,
+      "flowCapacity": 7.8,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route"
+      ]
+    },
+    {
+      "id": "nye.clock_junction__nye.clock_tower",
+      "from": "nye.clock_junction",
+      "to": "nye.clock_tower",
+      "bidirectional": true,
+      "distance": 8,
+      "width": 4,
+      "capacity": 64,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.clock_junction__nye.neck_west",
+      "from": "nye.clock_junction",
+      "to": "nye.neck_west",
+      "bidirectional": true,
+      "distance": 18,
+      "width": 6,
+      "capacity": 216,
+      "flowCapacity": 7.8,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route"
+      ]
+    },
+    {
+      "id": "nye.neck_west__nye.neck_east",
+      "from": "nye.neck_west",
+      "to": "nye.neck_east",
+      "bidirectional": true,
+      "distance": 10,
+      "width": 3,
+      "capacity": 60,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route",
+        "bottleneck"
+      ]
+    },
+    {
+      "id": "nye.neck_east__nye.stage",
+      "from": "nye.neck_east",
+      "to": "nye.stage",
+      "bidirectional": true,
+      "distance": 12,
+      "width": 6,
+      "capacity": 144,
+      "flowCapacity": 7.8,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route"
+      ]
+    },
+    {
+      "id": "nye.plaza__nye.north_1",
+      "from": "nye.plaza",
+      "to": "nye.north_1",
+      "bidirectional": true,
+      "distance": 26.83,
+      "width": 4,
+      "capacity": 215,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.north_1__nye.north_2",
+      "from": "nye.north_1",
+      "to": "nye.north_2",
+      "bidirectional": true,
+      "distance": 24.33,
+      "width": 4.5,
+      "capacity": 219,
+      "flowCapacity": 5.85,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.north_2__nye.north_3",
+      "from": "nye.north_2",
+      "to": "nye.north_3",
+      "bidirectional": true,
+      "distance": 22.36,
+      "width": 4.5,
+      "capacity": 201,
+      "flowCapacity": 5.85,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.north_3__nye.stage",
+      "from": "nye.north_3",
+      "to": "nye.stage",
+      "bidirectional": true,
+      "distance": 25.3,
+      "width": 4,
+      "capacity": 202,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.clock_junction__nye.north_1",
+      "from": "nye.clock_junction",
+      "to": "nye.north_1",
+      "bidirectional": true,
+      "distance": 27.78,
+      "width": 3,
+      "capacity": 167,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.neck_west__nye.north_2",
+      "from": "nye.neck_west",
+      "to": "nye.north_2",
+      "bidirectional": true,
+      "distance": 29.12,
+      "width": 2,
+      "capacity": 116,
+      "flowCapacity": 2.6,
+      "accessible": false,
+      "blocked": false,
+      "surface": "stairs",
+      "tags": []
+    },
+    {
+      "id": "nye.neck_east__nye.north_3",
+      "from": "nye.neck_east",
+      "to": "nye.north_3",
+      "bidirectional": true,
+      "distance": 24.33,
+      "width": 2.5,
+      "capacity": 122,
+      "flowCapacity": 3.25,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.north_2__nye.food_a",
+      "from": "nye.north_2",
+      "to": "nye.food_a",
+      "bidirectional": true,
+      "distance": 10,
+      "width": 3,
+      "capacity": 60,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.north_1__nye.first_aid",
+      "from": "nye.north_1",
+      "to": "nye.first_aid",
+      "bidirectional": true,
+      "distance": 14,
+      "width": 3,
+      "capacity": 84,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.plaza__nye.south_1",
+      "from": "nye.plaza",
+      "to": "nye.south_1",
+      "bidirectional": true,
+      "distance": 26.83,
+      "width": 4,
+      "capacity": 215,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.south_1__nye.south_2",
+      "from": "nye.south_1",
+      "to": "nye.south_2",
+      "bidirectional": true,
+      "distance": 24.33,
+      "width": 4.5,
+      "capacity": 219,
+      "flowCapacity": 5.85,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.south_2__nye.south_3",
+      "from": "nye.south_2",
+      "to": "nye.south_3",
+      "bidirectional": true,
+      "distance": 22.36,
+      "width": 4.5,
+      "capacity": 201,
+      "flowCapacity": 5.85,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.south_3__nye.stage",
+      "from": "nye.south_3",
+      "to": "nye.stage",
+      "bidirectional": true,
+      "distance": 25.3,
+      "width": 4,
+      "capacity": 202,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "nye.clock_junction__nye.south_1",
+      "from": "nye.clock_junction",
+      "to": "nye.south_1",
+      "bidirectional": true,
+      "distance": 27.78,
+      "width": 3,
+      "capacity": 167,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.neck_east__nye.south_3",
+      "from": "nye.neck_east",
+      "to": "nye.south_3",
+      "bidirectional": true,
+      "distance": 24.33,
+      "width": 2.5,
+      "capacity": 122,
+      "flowCapacity": 3.25,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.south_1__nye.food_b",
+      "from": "nye.south_1",
+      "to": "nye.food_b",
+      "bidirectional": true,
+      "distance": 24.33,
+      "width": 3.5,
+      "capacity": 170,
+      "flowCapacity": 4.55,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.south_1__nye.rest_area",
+      "from": "nye.south_1",
+      "to": "nye.rest_area",
+      "bidirectional": true,
+      "distance": 14,
+      "width": 3,
+      "capacity": 84,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.south_2__nye.photo_booth",
+      "from": "nye.south_2",
+      "to": "nye.photo_booth",
+      "bidirectional": true,
+      "distance": 12,
+      "width": 3,
+      "capacity": 72,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.north_3__nye.exit_ne",
+      "from": "nye.north_3",
+      "to": "nye.exit_ne",
+      "bidirectional": true,
+      "distance": 28.64,
+      "width": 5,
+      "capacity": 286,
+      "flowCapacity": 6.5,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "nye.south_3__nye.exit_se",
+      "from": "nye.south_3",
+      "to": "nye.exit_se",
+      "bidirectional": true,
+      "distance": 28.64,
+      "width": 5,
+      "capacity": 286,
+      "flowCapacity": 6.5,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    }
+  ],
+  "attractions": [
+    {
+      "id": "nye.att.plaza",
+      "nodeId": "nye.plaza",
+      "type": "celebration_plaza",
+      "name": "Celebration Plaza",
+      "capacity": 3000,
+      "dwellSeconds": {
+        "min": 300,
+        "max": 1800
+      },
+      "popularity": 0.9,
+      "assetRef": {
+        "category": "newyear",
+        "name": "CelebrationArch",
+        "file": "fbx/newyear/CelebrationArch.fbx"
+      }
+    },
+    {
+      "id": "nye.att.clock_tower",
+      "nodeId": "nye.clock_tower",
+      "type": "clock_tower",
+      "name": "Countdown Clock Tower",
+      "capacity": 400,
+      "dwellSeconds": {
+        "min": 60,
+        "max": 300
+      },
+      "popularity": 0.7,
+      "assetRef": {
+        "category": "newyear",
+        "name": "CountdownClockTower",
+        "file": "fbx/newyear/CountdownClockTower.fbx"
+      }
+    },
+    {
+      "id": "nye.att.stage",
+      "nodeId": "nye.stage",
+      "type": "countdown_stage",
+      "name": "Countdown Stage",
+      "capacity": 2500,
+      "dwellSeconds": {
+        "min": 900,
+        "max": 3600
+      },
+      "popularity": 1,
+      "assetRef": {
+        "category": "newyear",
+        "name": "CountdownStage",
+        "file": "fbx/newyear/CountdownStage.fbx"
+      }
+    },
+    {
+      "id": "nye.att.food_a",
+      "nodeId": "nye.food_a",
+      "type": "food_stalls",
+      "name": "North Food Stalls",
+      "capacity": 200,
+      "dwellSeconds": {
+        "min": 240,
+        "max": 720
+      },
+      "popularity": 0.8,
+      "assetRef": {
+        "category": "common",
+        "name": "FoodStall",
+        "file": "fbx/common/FoodStall.fbx"
+      }
+    },
+    {
+      "id": "nye.att.food_b",
+      "nodeId": "nye.food_b",
+      "type": "food_stalls",
+      "name": "South Food Stalls",
+      "capacity": 200,
+      "dwellSeconds": {
+        "min": 240,
+        "max": 720
+      },
+      "popularity": 0.8,
+      "assetRef": {
+        "category": "common",
+        "name": "FoodStall",
+        "file": "fbx/common/FoodStall.fbx"
+      }
+    },
+    {
+      "id": "nye.att.photo_booth",
+      "nodeId": "nye.photo_booth",
+      "type": "photo_booth",
+      "name": "Photo Booth",
+      "capacity": 40,
+      "dwellSeconds": {
+        "min": 120,
+        "max": 360
+      },
+      "popularity": 0.5,
+      "assetRef": {
+        "category": "newyear",
+        "name": "NewYearPhotoBooth",
+        "file": "fbx/newyear/NewYearPhotoBooth.fbx"
+      }
+    },
+    {
+      "id": "nye.att.rest_area",
+      "nodeId": "nye.rest_area",
+      "type": "rest_area",
+      "name": "Rest Area",
+      "capacity": 80,
+      "dwellSeconds": {
+        "min": 180,
+        "max": 600
+      },
+      "popularity": 0.4,
+      "assetRef": {
+        "category": "common",
+        "name": "RestBench",
+        "file": "fbx/common/RestBench.fbx"
+      }
+    },
+    {
+      "id": "nye.att.first_aid",
+      "nodeId": "nye.first_aid",
+      "type": "first_aid",
+      "name": "First-Aid Station",
+      "capacity": 20,
+      "dwellSeconds": {
+        "min": 300,
+        "max": 900
+      },
+      "popularity": 0.05,
+      "assetRef": {
+        "category": "common",
+        "name": "FirstAidBooth",
+        "file": "fbx/common/FirstAidBooth.fbx"
+      }
+    }
+  ]
+}

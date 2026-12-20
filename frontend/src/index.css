@@ -4,14 +4,23 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-midnight-950 font-sans text-ivory-100 antialiased; }
+  body {
+    @apply bg-midnight-950 font-sans text-ivory-100 antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(52, 211, 153, .09), transparent 28rem),
+      radial-gradient(circle at 88% 18%, rgba(234, 185, 56, .07), transparent 26rem);
+  }
   h1, h2, h3 { @apply font-display; }
   :focus-visible { outline: 2px solid #eab938; outline-offset: 2px; }
+  ::selection { background: rgba(234, 185, 56, .3); color: #fffefa; }
 }
 
 @layer components {
-  .btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-400 px-5 py-2.5 text-sm font-semibold text-midnight-950 transition hover:bg-gold-300; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-2.5 text-sm font-semibold text-ivory-100 transition hover:border-gold-400/60 hover:text-gold-200; }
+  .btn-gold { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gold-400 px-5 py-2.5 text-sm font-semibold text-midnight-950 shadow-sm shadow-gold-400/10 transition hover:-translate-y-px hover:bg-gold-300 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[.03] px-5 py-2.5 text-sm font-semibold text-ivory-100 transition hover:-translate-y-px hover:border-gold-400/60 hover:bg-gold-400/[.06] hover:text-gold-200 active:translate-y-0; }
+  .panel-kicker { @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold-300/80; }
+  .surface { @apply rounded-2xl border border-white/10 bg-midnight-900/75 shadow-xl shadow-black/15; }
+  .surface-muted { @apply rounded-xl border border-white/10 bg-white/[.025]; }
   .stars {
     background-image:
       radial-gradient(1.5px 1.5px at 24px 36px, rgba(255, 240, 191, .8) 50%, transparent 51%),

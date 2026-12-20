@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Info, Pause, Play, RotateCcw, Ruler, Route, Users, Footprints } from 'lucide-react';
 import SimulationViewport from '../viewport/SimulationViewport.jsx';
-import { Badge, Card, StatCard } from '../components/ui.jsx';
+import { Badge, Card, SectionHeading, StatCard } from '../components/ui.jsx';
 import { useEngine } from '../sim/EngineProvider.jsx';
 import { useSimClock } from '../sim/useSimClock.js';
 import { venueStats } from '../sim/analysis/layoutInsights.js';
@@ -36,6 +36,9 @@ export default function OrganizerDashboard() {
 
   return (
     <div className="space-y-6">
+      <SectionHeading eyebrow="Live operations" title="Run the festival, then respond">
+        Start the simulation, inspect live crowd pressure and close a pathway from the map or the compact operations table.
+      </SectionHeading>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard icon={Route} label="Pathways" value={stats.edgeCount} hint={`${fmtInt(stats.totalPathLength)} m in total`} />
         <StatCard icon={Ruler} label="Narrowest pathway" value={fmtM(stats.narrowestWidth, 1)} />
@@ -53,8 +56,8 @@ export default function OrganizerDashboard() {
       )}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <Card className="p-3">
-          <div className="mb-3 flex flex-wrap items-center gap-2">
+        <Card className="p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-white/[.025] p-3">
             {status === 'running'
               ? <button type="button" className="btn-gold" onClick={() => dispatch(setStatus('paused'))}><Pause size={16} />Pause</button>
               : <button type="button" className="btn-gold" onClick={() => dispatch(setStatus('running'))}><Play size={16} />{status === 'paused' ? 'Resume' : 'Start'}</button>}
@@ -90,6 +93,10 @@ export default function OrganizerDashboard() {
               <span className="text-ivory-300/80">Visitors {clock.agentCount}</span>
             </div>
           </div>
+          <div className="mb-2 flex items-center justify-between">
+            <p className="panel-kicker">Live festival map</p>
+            <span className="text-xs text-ivory-300/60">Select a pathway to manage closure</span>
+          </div>
           <SimulationViewport
             venue={venue} engine={engine} closedEdgeIds={closed} selection={selection.type ? selection : null}
             onSelect={(hit) => dispatch(setSelection(hit))} showGraph={viewport.showGraph} showLabels={viewport.showLabels} showAgents={viewport.showAgents}
@@ -107,7 +114,8 @@ export default function OrganizerDashboard() {
         </Card>
 
         <Card className="p-5">
-          <h2 className="font-display text-xl font-semibold">Selection</h2>
+          <p className="panel-kicker">Map selection</p>
+          <h2 className="mt-2 font-display text-xl font-semibold">Selection details</h2>
           {!selNode && !selEdge && <p className="mt-3 text-sm text-ivory-300/70">Click a node or pathway on the map.</p>}
           {selNode && (
             <div className="mt-3 space-y-1 text-sm">

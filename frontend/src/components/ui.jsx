@@ -8,17 +8,19 @@ export const Badge = ({ tone = 'gold', children }) => (
   <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[tone]}`}>{children}</span>
 );
 export const Card = ({ className = '', children }) => (
-  <div className={`rounded-2xl border border-white/10 bg-midnight-900/70 shadow-lg shadow-black/20 ${className}`}>{children}</div>
+  <div className={`festival-card rounded-2xl border border-white/10 bg-midnight-900/75 shadow-xl shadow-black/15 ${className}`}>{children}</div>
 );
 export const StatCard = ({ icon: Icon, label, value, hint }) => (
-  <Card className="p-4">
-    <div className="flex items-center gap-2 text-sm text-ivory-300/80">{Icon && <Icon size={16} className="text-gold-400" />}{label}</div>
+  <Card className="ornament-stat p-4">
+    <div className="ornament-icon">{Icon && <Icon size={18} />}</div>
+    <p className="mt-2 text-xs uppercase tracking-[0.16em] text-ivory-300/70">{label}</p>
     <p className="mt-1 font-display text-3xl font-semibold text-ivory-50">{value}</p>
-    {hint && <p className="mt-0.5 text-xs text-ivory-300/60">{hint}</p>}
+    {hint && <p className="mt-1 max-w-[12rem] text-xs leading-snug text-ivory-300/60">{hint}</p>}
   </Card>
 );
-export const SectionHeading = ({ title, children }) => (
+export const SectionHeading = ({ title, eyebrow, children }) => (
   <div className="mb-5 max-w-2xl">
+    {eyebrow && <p className="panel-kicker mb-2">{eyebrow}</p>}
     <h2 className="font-display text-2xl font-semibold text-ivory-50 sm:text-3xl">{title}</h2>
     {children && <p className="mt-2 leading-relaxed text-ivory-300/80">{children}</p>}
   </div>

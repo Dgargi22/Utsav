@@ -1,0 +1,19 @@
+{
+  "name": "Utsav.Unity.Editor",
+  "rootNamespace": "Utsav.Unity.Editor",
+  "references": [
+    "Utsav.Unity.Runtime",
+    "Utsav.Unity.Tests"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

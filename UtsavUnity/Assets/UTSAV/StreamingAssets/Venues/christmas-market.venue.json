@@ -1,0 +1,884 @@
+{
+  "schemaVersion": "1.0.0",
+  "venueRevision": 1,
+  "venue": {
+    "id": "christmas-market",
+    "name": "Christmas Market",
+    "festivalType": "christmas",
+    "tagline": "Wooden stalls, a central tree and one narrow lane through the middle.",
+    "description": "A west-to-east market with a narrow central pathway past the tree and wider alternative loops to the north and south.",
+    "theme": {
+      "primary": "#0f5c3a",
+      "accent": "#f1c24b"
+    }
+  },
+  "world": {
+    "units": "meters",
+    "coordinateSystem": "unity-xz",
+    "bounds": {
+      "minX": -66,
+      "maxX": 66,
+      "minZ": -48,
+      "maxZ": 32
+    }
+  },
+  "defaults": {
+    "maxDensityPerM2": 2,
+    "freeWalkSpeedMps": 1.34,
+    "specificFlowPerMeterSecond": 1.3
+  },
+  "nodes": [
+    {
+      "id": "chr.entrance",
+      "type": "entrance",
+      "name": "Main Entrance Gate",
+      "position": {
+        "x": -56,
+        "z": 0
+      },
+      "capacity": 400,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "EntranceGate",
+        "file": "fbx/common/EntranceGate.fbx"
+      }
+    },
+    {
+      "id": "chr.gate_plaza",
+      "type": "junction",
+      "name": "Entry Plaza",
+      "position": {
+        "x": -44,
+        "z": 0
+      },
+      "capacity": 120,
+      "accessible": true
+    },
+    {
+      "id": "chr.central_w",
+      "type": "junction",
+      "name": "West Crossing",
+      "position": {
+        "x": -24,
+        "z": 0
+      },
+      "capacity": 60,
+      "accessible": true
+    },
+    {
+      "id": "chr.tree",
+      "type": "attraction",
+      "name": "Central Christmas Tree",
+      "position": {
+        "x": 0,
+        "z": 0
+      },
+      "capacity": 300,
+      "accessible": true,
+      "assetRef": {
+        "category": "christmas",
+        "name": "ChristmasTree",
+        "file": "fbx/christmas/ChristmasTree.fbx"
+      },
+      "attractionId": "chr.att.tree"
+    },
+    {
+      "id": "chr.central_e",
+      "type": "junction",
+      "name": "East Crossing",
+      "position": {
+        "x": 24,
+        "z": 0
+      },
+      "capacity": 60,
+      "accessible": true
+    },
+    {
+      "id": "chr.exit_plaza",
+      "type": "junction",
+      "name": "Exit Plaza",
+      "position": {
+        "x": 44,
+        "z": 0
+      },
+      "capacity": 120,
+      "accessible": true
+    },
+    {
+      "id": "chr.exit_east",
+      "type": "exit",
+      "name": "East Exit Gate",
+      "position": {
+        "x": 56,
+        "z": 0
+      },
+      "capacity": 400,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "ExitGate",
+        "file": "fbx/common/ExitGate.fbx"
+      }
+    },
+    {
+      "id": "chr.nw_junction",
+      "type": "junction",
+      "name": "North-West Junction",
+      "position": {
+        "x": -24,
+        "z": 18
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "chr.stalls_north",
+      "type": "attraction",
+      "name": "North Market Stalls",
+      "position": {
+        "x": -8,
+        "z": 22
+      },
+      "capacity": 180,
+      "accessible": true,
+      "assetRef": {
+        "category": "christmas",
+        "name": "ChristmasMarketStall",
+        "file": "fbx/christmas/ChristmasMarketStall.fbx"
+      },
+      "attractionId": "chr.att.stalls_north"
+    },
+    {
+      "id": "chr.north_mid",
+      "type": "junction",
+      "name": "North Mid Junction",
+      "position": {
+        "x": 10,
+        "z": 22
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "chr.santa",
+      "type": "attraction",
+      "name": "Santa Pavilion",
+      "position": {
+        "x": 26,
+        "z": 22
+      },
+      "capacity": 80,
+      "accessible": true,
+      "assetRef": {
+        "category": "christmas",
+        "name": "SantaPavilion",
+        "file": "fbx/christmas/SantaPavilion.fbx"
+      },
+      "attractionId": "chr.att.santa"
+    },
+    {
+      "id": "chr.ne_junction",
+      "type": "junction",
+      "name": "North-East Junction",
+      "position": {
+        "x": 38,
+        "z": 14
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "chr.stalls_inner",
+      "type": "attraction",
+      "name": "Inner Market Stalls",
+      "position": {
+        "x": 0,
+        "z": 10
+      },
+      "capacity": 120,
+      "accessible": true,
+      "assetRef": {
+        "category": "christmas",
+        "name": "ChristmasMarketStall",
+        "file": "fbx/christmas/ChristmasMarketStall.fbx"
+      },
+      "attractionId": "chr.att.stalls_inner"
+    },
+    {
+      "id": "chr.sw_junction",
+      "type": "junction",
+      "name": "South-West Junction",
+      "position": {
+        "x": -24,
+        "z": -18
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "chr.food_court",
+      "type": "attraction",
+      "name": "Food Court",
+      "position": {
+        "x": -8,
+        "z": -22
+      },
+      "capacity": 220,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "FoodStall",
+        "file": "fbx/common/FoodStall.fbx"
+      },
+      "attractionId": "chr.att.food_court"
+    },
+    {
+      "id": "chr.south_mid",
+      "type": "junction",
+      "name": "South Mid Junction",
+      "position": {
+        "x": 10,
+        "z": -22
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "chr.stage",
+      "type": "attraction",
+      "name": "Performance Stage",
+      "position": {
+        "x": 26,
+        "z": -24
+      },
+      "capacity": 600,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "PerformanceStage",
+        "file": "fbx/common/PerformanceStage.fbx"
+      },
+      "attractionId": "chr.att.stage"
+    },
+    {
+      "id": "chr.se_junction",
+      "type": "junction",
+      "name": "South-East Junction",
+      "position": {
+        "x": 38,
+        "z": -16
+      },
+      "capacity": 40,
+      "accessible": true
+    },
+    {
+      "id": "chr.exit_south",
+      "type": "exit",
+      "name": "South Exit Gate",
+      "position": {
+        "x": 10,
+        "z": -38
+      },
+      "capacity": 300,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "ExitGate",
+        "file": "fbx/common/ExitGate.fbx"
+      }
+    },
+    {
+      "id": "chr.rest_area",
+      "type": "attraction",
+      "name": "Rest Area",
+      "position": {
+        "x": -34,
+        "z": -10
+      },
+      "capacity": 60,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "RestBench",
+        "file": "fbx/common/RestBench.fbx"
+      },
+      "attractionId": "chr.att.rest_area"
+    },
+    {
+      "id": "chr.first_aid",
+      "type": "attraction",
+      "name": "First-Aid Station",
+      "position": {
+        "x": -34,
+        "z": 12
+      },
+      "capacity": 20,
+      "accessible": true,
+      "assetRef": {
+        "category": "common",
+        "name": "FirstAidBooth",
+        "file": "fbx/common/FirstAidBooth.fbx"
+      },
+      "attractionId": "chr.att.first_aid"
+    }
+  ],
+  "edges": [
+    {
+      "id": "chr.entrance__chr.gate_plaza",
+      "from": "chr.entrance",
+      "to": "chr.gate_plaza",
+      "bidirectional": true,
+      "distance": 12,
+      "width": 6,
+      "capacity": 144,
+      "flowCapacity": 7.8,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route"
+      ]
+    },
+    {
+      "id": "chr.gate_plaza__chr.central_w",
+      "from": "chr.gate_plaza",
+      "to": "chr.central_w",
+      "bidirectional": true,
+      "distance": 20,
+      "width": 2.5,
+      "capacity": 100,
+      "flowCapacity": 3.25,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route",
+        "narrow_central"
+      ]
+    },
+    {
+      "id": "chr.central_w__chr.tree",
+      "from": "chr.central_w",
+      "to": "chr.tree",
+      "bidirectional": true,
+      "distance": 24,
+      "width": 2.5,
+      "capacity": 120,
+      "flowCapacity": 3.25,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route",
+        "narrow_central"
+      ]
+    },
+    {
+      "id": "chr.tree__chr.central_e",
+      "from": "chr.tree",
+      "to": "chr.central_e",
+      "bidirectional": true,
+      "distance": 24,
+      "width": 2.5,
+      "capacity": 120,
+      "flowCapacity": 3.25,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route",
+        "narrow_central"
+      ]
+    },
+    {
+      "id": "chr.central_e__chr.exit_plaza",
+      "from": "chr.central_e",
+      "to": "chr.exit_plaza",
+      "bidirectional": true,
+      "distance": 20,
+      "width": 2.5,
+      "capacity": 100,
+      "flowCapacity": 3.25,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route",
+        "narrow_central"
+      ]
+    },
+    {
+      "id": "chr.exit_plaza__chr.exit_east",
+      "from": "chr.exit_plaza",
+      "to": "chr.exit_east",
+      "bidirectional": true,
+      "distance": 12,
+      "width": 6,
+      "capacity": 144,
+      "flowCapacity": 7.8,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "main_route"
+      ]
+    },
+    {
+      "id": "chr.gate_plaza__chr.nw_junction",
+      "from": "chr.gate_plaza",
+      "to": "chr.nw_junction",
+      "bidirectional": true,
+      "distance": 26.91,
+      "width": 4,
+      "capacity": 215,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.gate_plaza__chr.first_aid",
+      "from": "chr.gate_plaza",
+      "to": "chr.first_aid",
+      "bidirectional": true,
+      "distance": 15.62,
+      "width": 3,
+      "capacity": 94,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "chr.first_aid__chr.nw_junction",
+      "from": "chr.first_aid",
+      "to": "chr.nw_junction",
+      "bidirectional": true,
+      "distance": 11.66,
+      "width": 3,
+      "capacity": 70,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "chr.central_w__chr.nw_junction",
+      "from": "chr.central_w",
+      "to": "chr.nw_junction",
+      "bidirectional": true,
+      "distance": 18,
+      "width": 3.5,
+      "capacity": 126,
+      "flowCapacity": 4.55,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "chr.nw_junction__chr.stalls_north",
+      "from": "chr.nw_junction",
+      "to": "chr.stalls_north",
+      "bidirectional": true,
+      "distance": 16.49,
+      "width": 4,
+      "capacity": 132,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.stalls_north__chr.north_mid",
+      "from": "chr.stalls_north",
+      "to": "chr.north_mid",
+      "bidirectional": true,
+      "distance": 18,
+      "width": 4,
+      "capacity": 144,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.north_mid__chr.santa",
+      "from": "chr.north_mid",
+      "to": "chr.santa",
+      "bidirectional": true,
+      "distance": 16,
+      "width": 4,
+      "capacity": 128,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.santa__chr.ne_junction",
+      "from": "chr.santa",
+      "to": "chr.ne_junction",
+      "bidirectional": true,
+      "distance": 14.42,
+      "width": 4,
+      "capacity": 115,
+      "flowCapacity": 5.2,
+      "accessible": false,
+      "blocked": false,
+      "surface": "stairs",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.ne_junction__chr.exit_plaza",
+      "from": "chr.ne_junction",
+      "to": "chr.exit_plaza",
+      "bidirectional": true,
+      "distance": 15.23,
+      "width": 4,
+      "capacity": 122,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.tree__chr.stalls_inner",
+      "from": "chr.tree",
+      "to": "chr.stalls_inner",
+      "bidirectional": true,
+      "distance": 10,
+      "width": 2.5,
+      "capacity": 50,
+      "flowCapacity": 3.25,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "chr.stalls_inner__chr.north_mid",
+      "from": "chr.stalls_inner",
+      "to": "chr.north_mid",
+      "bidirectional": true,
+      "distance": 15.62,
+      "width": 2.5,
+      "capacity": 78,
+      "flowCapacity": 3.25,
+      "accessible": false,
+      "blocked": false,
+      "surface": "cobble",
+      "tags": []
+    },
+    {
+      "id": "chr.gate_plaza__chr.sw_junction",
+      "from": "chr.gate_plaza",
+      "to": "chr.sw_junction",
+      "bidirectional": true,
+      "distance": 26.91,
+      "width": 4,
+      "capacity": 215,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.gate_plaza__chr.rest_area",
+      "from": "chr.gate_plaza",
+      "to": "chr.rest_area",
+      "bidirectional": true,
+      "distance": 14.14,
+      "width": 3,
+      "capacity": 85,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "chr.rest_area__chr.sw_junction",
+      "from": "chr.rest_area",
+      "to": "chr.sw_junction",
+      "bidirectional": true,
+      "distance": 12.81,
+      "width": 3,
+      "capacity": 77,
+      "flowCapacity": 3.9,
+      "accessible": true,
+      "blocked": false,
+      "surface": "gravel",
+      "tags": []
+    },
+    {
+      "id": "chr.central_w__chr.sw_junction",
+      "from": "chr.central_w",
+      "to": "chr.sw_junction",
+      "bidirectional": true,
+      "distance": 18,
+      "width": 3.5,
+      "capacity": 126,
+      "flowCapacity": 4.55,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    },
+    {
+      "id": "chr.sw_junction__chr.food_court",
+      "from": "chr.sw_junction",
+      "to": "chr.food_court",
+      "bidirectional": true,
+      "distance": 16.49,
+      "width": 4,
+      "capacity": 132,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.food_court__chr.south_mid",
+      "from": "chr.food_court",
+      "to": "chr.south_mid",
+      "bidirectional": true,
+      "distance": 18,
+      "width": 4,
+      "capacity": 144,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.south_mid__chr.stage",
+      "from": "chr.south_mid",
+      "to": "chr.stage",
+      "bidirectional": true,
+      "distance": 16.12,
+      "width": 4,
+      "capacity": 129,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.stage__chr.se_junction",
+      "from": "chr.stage",
+      "to": "chr.se_junction",
+      "bidirectional": true,
+      "distance": 14.42,
+      "width": 4,
+      "capacity": 115,
+      "flowCapacity": 5.2,
+      "accessible": false,
+      "blocked": false,
+      "surface": "stairs",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.se_junction__chr.exit_plaza",
+      "from": "chr.se_junction",
+      "to": "chr.exit_plaza",
+      "bidirectional": true,
+      "distance": 17.09,
+      "width": 4,
+      "capacity": 137,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "chr.south_mid__chr.exit_south",
+      "from": "chr.south_mid",
+      "to": "chr.exit_south",
+      "bidirectional": true,
+      "distance": 16,
+      "width": 4,
+      "capacity": 128,
+      "flowCapacity": 5.2,
+      "accessible": true,
+      "blocked": false,
+      "surface": "paved",
+      "tags": []
+    }
+  ],
+  "attractions": [
+    {
+      "id": "chr.att.tree",
+      "nodeId": "chr.tree",
+      "type": "tree",
+      "name": "Central Christmas Tree",
+      "capacity": 300,
+      "dwellSeconds": {
+        "min": 45,
+        "max": 150
+      },
+      "popularity": 0.9,
+      "assetRef": {
+        "category": "christmas",
+        "name": "ChristmasTree",
+        "file": "fbx/christmas/ChristmasTree.fbx"
+      }
+    },
+    {
+      "id": "chr.att.stalls_north",
+      "nodeId": "chr.stalls_north",
+      "type": "market_stalls",
+      "name": "North Market Stalls",
+      "capacity": 180,
+      "dwellSeconds": {
+        "min": 120,
+        "max": 420
+      },
+      "popularity": 0.8,
+      "assetRef": {
+        "category": "christmas",
+        "name": "ChristmasMarketStall",
+        "file": "fbx/christmas/ChristmasMarketStall.fbx"
+      }
+    },
+    {
+      "id": "chr.att.santa",
+      "nodeId": "chr.santa",
+      "type": "santa_pavilion",
+      "name": "Santa Pavilion",
+      "capacity": 80,
+      "dwellSeconds": {
+        "min": 240,
+        "max": 600
+      },
+      "popularity": 0.7,
+      "assetRef": {
+        "category": "christmas",
+        "name": "SantaPavilion",
+        "file": "fbx/christmas/SantaPavilion.fbx"
+      }
+    },
+    {
+      "id": "chr.att.stalls_inner",
+      "nodeId": "chr.stalls_inner",
+      "type": "market_stalls",
+      "name": "Inner Market Stalls",
+      "capacity": 120,
+      "dwellSeconds": {
+        "min": 90,
+        "max": 300
+      },
+      "popularity": 0.6,
+      "assetRef": {
+        "category": "christmas",
+        "name": "ChristmasMarketStall",
+        "file": "fbx/christmas/ChristmasMarketStall.fbx"
+      }
+    },
+    {
+      "id": "chr.att.food_court",
+      "nodeId": "chr.food_court",
+      "type": "food_court",
+      "name": "Food Court",
+      "capacity": 220,
+      "dwellSeconds": {
+        "min": 300,
+        "max": 900
+      },
+      "popularity": 0.85,
+      "assetRef": {
+        "category": "common",
+        "name": "FoodStall",
+        "file": "fbx/common/FoodStall.fbx"
+      }
+    },
+    {
+      "id": "chr.att.stage",
+      "nodeId": "chr.stage",
+      "type": "stage",
+      "name": "Performance Stage",
+      "capacity": 600,
+      "dwellSeconds": {
+        "min": 600,
+        "max": 1800
+      },
+      "popularity": 0.75,
+      "assetRef": {
+        "category": "common",
+        "name": "PerformanceStage",
+        "file": "fbx/common/PerformanceStage.fbx"
+      }
+    },
+    {
+      "id": "chr.att.rest_area",
+      "nodeId": "chr.rest_area",
+      "type": "rest_area",
+      "name": "Rest Area",
+      "capacity": 60,
+      "dwellSeconds": {
+        "min": 180,
+        "max": 600
+      },
+      "popularity": 0.4,
+      "assetRef": {
+        "category": "common",
+        "name": "RestBench",
+        "file": "fbx/common/RestBench.fbx"
+      }
+    },
+    {
+      "id": "chr.att.first_aid",
+      "nodeId": "chr.first_aid",
+      "type": "first_aid",
+      "name": "First-Aid Station",
+      "capacity": 20,
+      "dwellSeconds": {
+        "min": 300,
+        "max": 900
+      },
+      "popularity": 0.05,
+      "assetRef": {
+        "category": "common",
+        "name": "FirstAidBooth",
+        "file": "fbx/common/FirstAidBooth.fbx"
+      }
+    }
+  ]
+}
